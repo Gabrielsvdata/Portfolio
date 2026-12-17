@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 
 // Balão de chat com o assistente (API em /chat do repositório assistente-whatsapp).
 // Sem VITE_ASSISTENTE_URL, ou com a API fora do ar, o balão mostra os contatos diretos.
-const API_URL = (import.meta.env.VITE_ASSISTENTE_URL || 'https://assistente-731956238064.southamerica-east1.run.app').replace(/\/$/, '')
+const API_URL = (import.meta.env.VITE_ASSISTENTE_URL || 'https://assistente-portfolio.onrender.com').replace(/\/$/, '')
 const WHATSAPP = 'https://wa.me/5511974019394'
 const EMAIL = 'mailto:gabrielsilvanovieira7@gmail.com'
 
@@ -52,6 +52,8 @@ export default function ChatAssistente() {
 
   useEffect(() => { fim.current?.scrollIntoView({ behavior: 'smooth' }) }, [mensagens, aberto])
   useEffect(() => { if (aberto) campo.current?.focus() }, [aberto])
+  // A API fica no plano gratuito do Render e dorme sem uso: acorda ao abrir o chat
+  useEffect(() => { if (aberto && API_URL) fetch(`${API_URL}/health`).catch(() => {}) }, [aberto])
 
   async function enviar(texto) {
     const msg = (texto ?? entrada).trim()
