@@ -61,18 +61,21 @@ export default function Hero() {
         </div>
 
         <motion.figure
-          initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }}
-          transition={{ delay: 0.3, duration: 1, ease: [0.76, 0, 0.24, 1] }}
-          className="md:col-span-5 relative md:-mt-[9vw] aspect-[3/4] overflow-hidden"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3, duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+          className="order-first md:order-none md:col-span-5 relative mt-8 md:-mt-[9vw] aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-[#e8e2d2]"
         >
+          {/* Tom sépia só com filter: funciona em todos os navegadores, inclusive Safari no iPhone */}
           <img
             src="/images/gabriel-2026.jpg"
             alt="Foto de Gabriel Silvano"
             className="w-full h-full object-cover object-top"
-            style={{ filter: 'grayscale(1) contrast(1.15) brightness(0.95)' }}
+            style={{ filter: 'grayscale(1) sepia(0.18) contrast(1.12) brightness(0.97)' }}
+            width="1200"
+            height="1600"
+            fetchpriority="high"
           />
-          <div className="absolute inset-0 mix-blend-multiply bg-[#e8e2d2]" />
           <figcaption className="absolute bottom-3 left-3 font-mono text-[12px] uppercase tracking-widest bg-ink text-paper px-2 py-1">
             fig. 01 — Gabriel Silvano
           </figcaption>
