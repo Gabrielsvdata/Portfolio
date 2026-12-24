@@ -21,16 +21,16 @@ export default function Footer() {
 
       <div className="grid md:grid-cols-12 gap-8 mt-12 md:mt-16 pt-8 border-t border-paper/30">
         <p className="md:col-span-5 text-[15px] leading-relaxed text-paper/70 max-w-sm">
-          Aberto a oportunidades Full Stack e a projetos que envolvam dados e IA aplicada a operação.
+          Procuro vaga de Desenvolvedor Full Stack Pleno, híbrida ou remota. Respondo rápido pelo WhatsApp e pelo e-mail.
         </p>
 
         <dl className="md:col-span-7 grid sm:grid-cols-2 gap-x-8 gap-y-6">
           {CONTACTS.map((c) => (
             <div key={c.label}>
-              <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50 mb-1">{c.label}</dt>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/75 mb-1">{c.label}</dt>
               <dd>
                 <a href={c.href} target="_blank" rel="noopener noreferrer" className="text-[15px] md:text-[17px] underline underline-offset-4 decoration-paper/40 hover:decoration-paper break-all">
-                  {c.value} ↗
+                  {c.value} ↗<span className="sr-only"> (abre em nova aba)</span>
                 </a>
               </dd>
             </div>
@@ -38,10 +38,10 @@ export default function Footer() {
         </dl>
       </div>
 
-      <div className="mt-16 pt-6 border-t border-paper/30 flex flex-col sm:flex-row justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/50">
+      <div className="mt-16 pt-6 border-t border-paper/30 flex flex-col sm:flex-row justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/75">
         <span className="flex items-center gap-3"><Logo className="h-5 w-auto text-paper" /> © {new Date().getFullYear()} Gabriel Silvano</span>
         <a href="/curriculo_gabriel_silvano.pdf" target="_blank" rel="noopener noreferrer" className="hover:text-paper">Baixar currículo ↗</a>
-        <span>São Paulo, SP — Brasil</span>
+        <span>São Vicente, SP · Baixada Santista</span>
       </div>
     </footer>
   )

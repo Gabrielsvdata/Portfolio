@@ -2,9 +2,9 @@ import React from 'react'
 import { motion } from 'framer-motion'
 
 const AREAS = [
-  { n: '01', t: 'Full Stack', d: 'Sistemas web do banco à tela, com React, TypeScript, Node e Python, na Uiara Amazon Xperience.' },
+  { n: '01', t: 'Full Stack', d: 'Sistemas web do banco à tela, com React, TypeScript e PostgreSQL, na Uiara Amazon Xperience.' },
   { n: '02', t: 'Dados', d: 'SQL e Metabase para indicadores e decisões de estoque na Stone.' },
-  { n: '03', t: 'IA aplicada', d: 'Chatbots, OCR e agentes com LLM (Gemini, Groq/LLaMA) em projetos reais.' },
+  { n: '03', t: 'IA aplicada', d: 'Leitura de comprovantes, chatbots e assistentes com IA em projetos reais.' },
 ]
 const TICKER = ['React', 'TypeScript', 'Node.js', 'Python', 'Flask', 'Express', 'PostgreSQL', 'SQL', 'Metabase', 'Supabase', 'Gemini', 'Groq', 'Docker']
 
@@ -15,7 +15,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
         className="font-mono text-[12px] uppercase tracking-[0.2em] mb-6 flex items-center gap-3"
       >
-        <span className="inline-block w-10 h-px bg-ink" /> Desenvolvedor Full Stack
+        <span className="inline-block w-10 h-px bg-ink" aria-hidden="true" /> Desenvolvedor Full Stack Pleno · híbrido ou remoto
       </motion.p>
 
       <motion.h1
@@ -29,8 +29,8 @@ export default function Hero() {
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.6 }}
         className="mt-6 font-mono text-[13px] md:text-[14px] leading-relaxed max-w-md text-mute"
       >
-        React, TypeScript, Node e Python. Construo sistemas que resolvem problemas de operação,
-        com dados e IA onde fazem diferença.
+        Procuro vaga de Desenvolvedor Full Stack Pleno. Construo sistemas web, dados e indicadores
+        com React, TypeScript, SQL e Python, do problema real à entrega em produção.
       </motion.p>
 
       <div className="grid md:grid-cols-12 gap-8 mt-10 md:mt-16 border-t border-ink items-start">
@@ -55,7 +55,7 @@ export default function Hero() {
               GitHub ↗
             </a>
             <span className="sm:ml-auto font-mono text-[11px] flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-ink animate-pulse" /> Dev Full Stack na Uiara Amazon Xperience
+              <span className="w-2 h-2 rounded-full bg-ink animate-pulse" aria-hidden="true" /> Dev Full Stack na Uiara Amazon Xperience
             </span>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function Hero() {
         >
           <img
             src="/images/gabriel-2026.jpg"
-            alt="Gabriel Silvano"
+            alt="Foto de Gabriel Silvano"
             className="w-full h-full object-cover object-top"
             style={{ filter: 'grayscale(1) contrast(1.15) brightness(0.95)' }}
           />

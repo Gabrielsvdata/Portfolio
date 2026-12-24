@@ -5,18 +5,18 @@ import { SectionHeader, reveal } from './Section'
 const JOBS = [
   {
     company: 'Uiara Amazon Xperience',
-    role: 'Desenvolvedor Full Stack',
+    role: 'Desenvolvedor Full Stack Pleno (PJ, remoto)',
     period: 'set 2026 — atual',
-    stack: 'React · TypeScript · Node · Python',
+    stack: 'React · TypeScript · Supabase · PostgreSQL',
     bullets: [
-      'Implementação de sistemas e novos projetos, do levantamento à entrega.',
-      'Avaliação de regras de negócio junto às áreas antes de cada implementação.',
-      'Treinamento das equipes nas novas funcionalidades em produção.',
+      '4 painéis de indicadores no sistema de vendas: vendas, vendedores, faturamento, comissões e ranking, com gráficos e exportação para Excel.',
+      'Módulo Kanban de gestão de pacotes, usado por 9 vendedores e pelo dono da empresa.',
+      'Cerca de 30 bugs corrigidos em um mês a partir dos testes da QA, num time de sênior, pleno e QA.',
     ],
   },
   {
     company: 'Stone',
-    role: 'Analista de Suprimentos',
+    role: 'Técnico de Suprimentos',
     period: '2021 — atual',
     stack: 'SQL · Metabase · Operações',
     bullets: [
@@ -53,7 +53,7 @@ export default function Experiencia() {
       </ol>
 
       <p className="mt-6 font-mono text-[11px] text-mute">
-        Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas (concluído).
+        Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas, FATEC Praia Grande (concluído em 2026).
       </p>
     </section>
   )
