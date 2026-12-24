@@ -52,6 +52,13 @@ export default function ChatAssistente() {
 
   useEffect(() => { fim.current?.scrollIntoView({ behavior: 'smooth' }) }, [mensagens, aberto])
   useEffect(() => { if (aberto) campo.current?.focus() }, [aberto])
+  // Esc fecha o chat (navegação por teclado)
+  useEffect(() => {
+    if (!aberto) return
+    const fechar = (e) => { if (e.key === 'Escape') setAberto(false) }
+    window.addEventListener('keydown', fechar)
+    return () => window.removeEventListener('keydown', fechar)
+  }, [aberto])
   // A API fica no plano gratuito do Render e dorme sem uso: acorda ao abrir o chat
   useEffect(() => { if (aberto && API_URL) fetch(`${API_URL}/health`).catch(() => {}) }, [aberto])
 
@@ -86,10 +93,10 @@ export default function ChatAssistente() {
         type="button"
         onClick={() => setAberto((v) => !v)}
         aria-label={aberto ? 'Fechar assistente' : 'Abrir assistente'}
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-ink text-paper border border-ink pl-1 pr-4 py-1 rounded-full shadow-lg hover:translate-y-[-2px] transition-transform"
+        className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex items-center gap-3 bg-ink text-paper border border-ink p-1 sm:pr-4 rounded-full shadow-lg hover:translate-y-[-2px] transition-transform"
       >
         <img src="/images/avatar-pixel.png" alt="" className="w-10 h-10 rounded-full bg-paper object-cover object-top [image-rendering:pixelated]" />
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em]">{aberto ? 'Fechar' : 'Pergunte sobre mim'}</span>
+        <span className="hidden sm:inline font-mono text-[12px] uppercase tracking-[0.18em]">{aberto ? 'Fechar' : 'Pergunte sobre mim'}</span>
       </button>
 
       {aberto && (
@@ -101,7 +108,7 @@ export default function ChatAssistente() {
             <img src="/images/avatar-pixel.png" alt="Avatar em pixel art do Gabriel" className="w-9 h-9 bg-paper border border-ink object-cover object-top [image-rendering:pixelated]" />
             <div className="leading-tight">
               <p className="font-semibold text-[14px]">Assistente do Gabriel</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-mute">
+              <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-mute">
                 {offline ? 'offline · contatos diretos abaixo' : 'IA · responde só com dados reais'}
               </p>
             </div>
@@ -115,18 +122,18 @@ export default function ChatAssistente() {
                 </p>
               </div>
             ))}
-            {enviando && <p className="font-mono text-[11px] text-mute">digitando…</p>}
+            {enviando && <p className="font-mono text-[12px] text-mute">digitando…</p>}
             <div ref={fim} />
           </div>
 
           <div className="px-4 pb-2 flex flex-wrap gap-2">
             {offline ? (
               <>
-                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="font-mono text-[11px] uppercase tracking-wider border border-ink px-2 py-1 hover:bg-ink hover:text-paper">WhatsApp ↗</a>
-                <a href={EMAIL} className="font-mono text-[11px] uppercase tracking-wider border border-ink px-2 py-1 hover:bg-ink hover:text-paper">E-mail ↗</a>
+                <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="font-mono text-[12px] uppercase tracking-wider border border-ink px-2 py-1 hover:bg-ink hover:text-paper">WhatsApp ↗</a>
+                <a href={EMAIL} className="font-mono text-[12px] uppercase tracking-wider border border-ink px-2 py-1 hover:bg-ink hover:text-paper">E-mail ↗</a>
               </>
             ) : ATALHOS.map((a) => (
-              <button key={a.msg} type="button" onClick={() => enviar(a.msg)} className="font-mono text-[11px] uppercase tracking-wider border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
+              <button key={a.msg} type="button" onClick={() => enviar(a.msg)} className="font-mono text-[12px] uppercase tracking-wider border border-ink px-2 py-1 hover:bg-ink hover:text-paper">
                 {a.label}
               </button>
             ))}
@@ -145,7 +152,7 @@ export default function ChatAssistente() {
               disabled={offline}
               className="flex-1 bg-transparent px-4 py-3 text-[13px] outline-none placeholder:text-mute disabled:opacity-60"
             />
-            <button type="submit" disabled={offline || enviando} className="px-4 font-mono text-[11px] uppercase tracking-[0.18em] border-l border-ink hover:bg-ink hover:text-paper disabled:opacity-40">
+            <button type="submit" disabled={offline || enviando} className="px-4 font-mono text-[12px] uppercase tracking-[0.18em] border-l border-ink hover:bg-ink hover:text-paper disabled:opacity-40">
               Enviar
             </button>
           </form>

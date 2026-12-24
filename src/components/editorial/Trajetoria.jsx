@@ -44,7 +44,7 @@ export default function Trajetoria() {
       <ol className="grid md:grid-cols-4 border-b border-ink divide-y md:divide-y-0 md:divide-x divide-ink">
         {STEPS.map((s, i) => (
           <motion.li key={s.year} {...reveal(i)} className="py-8 md:px-6 md:first:pl-0 md:last:pr-0">
-            <p className="font-mono text-[11px] mb-6">{s.year}</p>
+            <p className="font-mono text-[12px] mb-6">{s.year}</p>
             <h3 className="text-xl font-semibold tracking-tight mb-3">{s.title}</h3>
             <p className="text-[14px] leading-relaxed text-mute">{s.text}</p>
           </motion.li>
@@ -55,7 +55,7 @@ export default function Trajetoria() {
         {NUMBERS.map((n, i) => (
           <motion.div key={n.l} {...reveal(i)} className="py-8 pl-4 md:px-6 first:pl-0 [&:nth-child(3)]:pl-0 md:[&:nth-child(3)]:pl-6">
             <p className="text-[48px] md:text-[64px] font-black leading-none tracking-[-0.04em]">{n.v}</p>
-            <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-mute">{n.l}</p>
+            <p className="mt-2 font-mono text-[12px] uppercase tracking-wider text-mute">{n.l}</p>
           </motion.div>
         ))}
       </div>

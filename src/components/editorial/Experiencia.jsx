@@ -36,8 +36,8 @@ export default function Experiencia() {
         {JOBS.map((j, i) => (
           <motion.li key={j.company} {...reveal(i)} className="grid md:grid-cols-12 gap-3 md:gap-8 py-8 md:py-10 border-b border-ink">
             <div className="md:col-span-3">
-              <p className="font-mono text-[11px] mb-2">{j.period}</p>
-              <p className="font-mono text-[11px] text-mute">{j.stack}</p>
+              <p className="font-mono text-[12px] mb-2">{j.period}</p>
+              <p className="font-mono text-[12px] text-mute">{j.stack}</p>
             </div>
             <div className="md:col-span-4">
               <h3 className="text-[26px] md:text-[32px] font-black uppercase tracking-[-0.03em] leading-[0.95]">{j.company}</h3>
@@ -52,7 +52,7 @@ export default function Experiencia() {
         ))}
       </ol>
 
-      <p className="mt-6 font-mono text-[11px] text-mute">
+      <p className="mt-6 font-mono text-[12px] text-mute">
         Formação: Tecnólogo em Análise e Desenvolvimento de Sistemas, FATEC Praia Grande (concluído em 2026).
       </p>
     </section>

@@ -41,8 +41,8 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 + i * 0.1, duration: 0.6 }}
               className="py-8 sm:px-6 sm:first:pl-0"
             >
-              <p className="font-mono text-[11px] mb-5">({a.n})</p>
-              <h3 className="text-2xl font-semibold mb-3 tracking-tight">{a.t}</h3>
+              <p className="font-mono text-[12px] mb-5">({a.n})</p>
+              <h2 className="text-xl lg:text-2xl font-semibold mb-3 tracking-tight">{a.t}</h2>
               <p className="text-[14px] leading-relaxed text-mute">{a.d}</p>
             </motion.div>
           ))}
@@ -54,7 +54,7 @@ export default function Hero() {
             <a href="https://github.com/Gabrielsvdata" target="_blank" rel="noopener noreferrer" className="px-6 py-3 border border-ink text-sm font-medium rounded-full hover:bg-ink hover:text-paper transition-colors">
               GitHub ↗
             </a>
-            <span className="sm:ml-auto font-mono text-[11px] flex items-center gap-2">
+            <span className="sm:ml-auto font-mono text-[12px] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-ink animate-pulse" aria-hidden="true" /> Dev Full Stack na Uiara Amazon Xperience
             </span>
           </div>
@@ -73,7 +73,7 @@ export default function Hero() {
             style={{ filter: 'grayscale(1) contrast(1.15) brightness(0.95)' }}
           />
           <div className="absolute inset-0 mix-blend-multiply bg-[#e8e2d2]" />
-          <figcaption className="absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-widest text-paper mix-blend-difference">
+          <figcaption className="absolute bottom-3 left-3 font-mono text-[12px] uppercase tracking-widest bg-ink text-paper px-2 py-1">
             fig. 01 — Gabriel Silvano
           </figcaption>
         </motion.figure>

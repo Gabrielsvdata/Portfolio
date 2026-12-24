@@ -53,7 +53,7 @@ const CASES = [
     tech: ['React', 'TypeScript', 'Vite', 'Supabase', 'Turborepo'],
     link: 'https://club-sette-web.vercel.app/',
     privado: 'Código privado, de cliente.',
-    image: '/images/club-sette.png',
+    image: '/images/club-sette.jpg',
     alt: 'Página inicial da loja Club Sette com camisas de futebol em destaque',
     pos: '50% 10%',
   },
@@ -91,11 +91,11 @@ const OUTROS = [
   },
 ]
 
-const linkCls = 'underline underline-offset-4 hover:no-underline'
+const linkCls = 'inline-block py-2 underline underline-offset-4 hover:no-underline'
 
 function Links({ c }) {
   return (
-    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-medium">
+    <div className="mt-3 flex flex-wrap items-center gap-x-5 text-[15px] font-medium">
       {c.link && <a href={c.link} target="_blank" rel="noopener noreferrer" className={linkCls}>Ver online ↗<span className="sr-only"> ({c.title}, abre em nova aba)</span></a>}
       {c.github && <a href={c.github} target="_blank" rel="noopener noreferrer" className={linkCls}>{c.github2 ? 'Código do back-end ↗' : 'Código ↗'}<span className="sr-only"> ({c.title}, abre em nova aba)</span></a>}
       {c.github2 && <a href={c.github2} target="_blank" rel="noopener noreferrer" className={linkCls}>Código do front-end ↗<span className="sr-only"> ({c.title}, abre em nova aba)</span></a>}
@@ -120,7 +120,7 @@ export default function Projetos() {
               <p className="md:col-span-1 font-mono text-[12px] pt-2" aria-hidden="true">({c.n})</p>
 
               <div className="md:col-span-5">
-                <h3 id={`case-${c.n}`} className="text-[28px] md:text-[38px] leading-[1] font-black uppercase tracking-[-0.03em]">
+                <h3 id={`case-${c.n}`} className="text-[26px] md:text-[28px] lg:text-[36px] leading-[1.02] font-black uppercase tracking-[-0.03em] [overflow-wrap:anywhere] [hyphens:auto]" lang="pt-BR">
                   {c.title}
                 </h3>
                 <p className="mt-3 font-mono text-[13px] text-mute">{c.kind}</p>

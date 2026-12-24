@@ -19,7 +19,7 @@ export default function Stack() {
       <dl>
         {STACK.map((row, i) => (
           <motion.div key={row.cat} {...reveal(i)} className="grid md:grid-cols-12 gap-2 md:gap-8 py-5 md:py-6 border-b border-ink">
-            <dt className="md:col-span-3 font-mono text-[11px] uppercase tracking-[0.18em] pt-1">{row.cat}</dt>
+            <dt className="md:col-span-3 font-mono text-[12px] uppercase tracking-[0.18em] pt-1">{row.cat}</dt>
             <dd className="md:col-span-9 flex flex-wrap gap-x-6 gap-y-2 text-[18px] md:text-[22px] font-medium tracking-tight">
               {row.items.map((it) => <span key={it}>{it}</span>)}
             </dd>
